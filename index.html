@@ -16,11 +16,16 @@
 </head>
 <body>
   <iframe
+    id="app"
     src="https://script.google.com/macros/s/AKfycbyt15N3YvnH2pABL8lkX7twKBLx4z9UNicAcCSculomb_vlTp9zr4_R6seAsU_wDFFPwg/exec"
     title="Tensión arterial"
+    autofocus
     allow="clipboard-write">
   </iframe>
   <script>
+    var marco = document.getElementById('app');
+    marco.addEventListener('load', function () { marco.focus(); });
+    window.addEventListener('load', function () { marco.focus(); });
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('sw.js');
     }
